@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jika Marcus Aurelius Menilaimu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marcellus+SC&family=Marcellus&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #1e252b;
+    --bg-2: #262e35;
+    --panel: #262e36;
+    --panel-2: #2d3740;
+    --ivory: #ece4d6;
+    --ivory-dim: #b9b0a0;
+    --denim: #6f93a8;
+    --denim-light: #a3c1cf;
+    --denim-dim: #435866;
+    --gold: #c3a06b;
+    --gold-light: #dabb87;
+    --rose: #b17e73;
+    --line: rgba(236,228,214,0.10);
+    --line-strong: rgba(163,193,207,0.35);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at 15% 0%, rgba(111,147,168,0.14), transparent 45%),
+      radial-gradient(ellipse at 90% 100%, rgba(177,126,115,0.08), transparent 50%),
+      var(--bg);
+    color: var(--ivory);
+    font-family: 'Space Grotesk', sans-serif;
+    min-height: 100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px 16px;
+  }
+  .stage{ width:100%; max-width: 560px; }
+
+  .eyebrow{
+    font-size: 10px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--denim-light);
+    text-align:center;
+    margin-bottom: 12px;
+  }
+  .eyebrow::before, .eyebrow::after{ content:"—"; margin:0 10px; color: var(--denim-dim); }
+  h1{
+    font-family: 'Marcellus SC', serif;
+    font-weight: 400;
+    font-size: clamp(20px, 3.6vw, 26px);
+    letter-spacing: 0.015em;
+    margin: 0 0 8px;
+    color: var(--ivory);
+    text-align:center;
+  }
+  .sub{ color: var(--ivory-dim); font-size: 13px; line-height:1.6; max-width: 400px; margin: 0 auto 22px; text-align:center; }
+
+  .panel{
+    background: linear-gradient(180deg, var(--panel), var(--panel-2));
+    border: 1px solid var(--line);
+    border-radius: 2px;
+    position:relative;
+    padding: 28px 26px;
+    min-height: 480px;
+    display:flex;
+    flex-direction:column;
+  }
+  .panel::before{
+    content:"";
+    position:absolute; inset:7px;
+    border: 1px solid rgba(163,193,207,0.14);
+    pointer-events:none;
+  }
+  .qbody{ flex: 1 1 auto; }
+  .qfoot{ flex: 0 0 auto; }
+  @media (max-width: 480px){
+    .panel{ min-height: 560px; }
+  }
+
+  /* intro */
+  .lead{ font-size: 13.5px; line-height:1.65; color: var(--ivory-dim); margin: 0 0 18px; }
+  .placards{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+  .placard{ border: 1px solid var(--line); background: rgba(0,0,0,0.15); padding: 11px 12px; }
+  .placard .inv{ font-size: 9px; letter-spacing:0.1em; text-transform:uppercase; color: var(--denim-dim); margin-bottom:5px; }
+  .placard .pname{ font-family:'Marcellus SC', serif; font-size: 13px; color: var(--denim-light); margin-bottom:5px; }
+  .placard .pdesc{ font-size: 12px; line-height:1.45; color: var(--ivory-dim); }
+  .note{ font-size: 12px; color: var(--gold-light); margin: 14px 0 4px; }
+
+  .btn{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 12px;
+    background: var(--gold-light);
+    color: #221a10;
+    border:none;
+    padding: 12px 22px;
+    cursor:pointer;
+    display:block;
+    margin: 20px auto 0;
+    clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+    transition: filter 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover{ filter: brightness(1.1); transform: translateY(-1px); }
+  .btn:focus-visible{ outline: 2px solid var(--denim-light); outline-offset:3px; }
+  .btn.ghost{ background: transparent; color: var(--denim-light); border: 1px solid var(--denim-dim); clip-path:none; }
+  .btn.right{ margin: 0 0 0 auto; }
+
+  /* question */
+  .qtop{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom: 14px; }
+  .qnum{ font-family:'Marcellus SC', serif; font-size: 17px; color: var(--gold-light); }
+  .qnum span{ color: var(--ivory-dim); font-size: 11px; font-family:'Space Grotesk',sans-serif; }
+  .speaker{ font-size: 9.5px; letter-spacing:0.14em; text-transform:uppercase; color: var(--denim-light); text-align:right; }
+  .track-mini{ height: 2px; background: var(--line); margin: 0 0 18px; position:relative; }
+  .track-mini i{ position:absolute; left:0; top:0; bottom:0; background: var(--gold-light); transition: width 0.4s ease; }
+
+  .question{ font-size: 14.5px; line-height:1.55; color: var(--ivory); margin: 0 0 18px; font-weight:400; }
+  .question .quote{ color: var(--gold-light); font-style: italic; }
+
+  .options{ display:flex; flex-direction:column; gap: 8px; }
+  .option{
+    display:flex; gap:12px; align-items:flex-start;
+    text-align:left;
+    background: rgba(236,228,214,0.03);
+    border: 1px solid var(--line);
+    padding: 10px 13px;
+    cursor:pointer;
+    font-family:'Space Grotesk', sans-serif;
+    font-size: 13px;
+    color: var(--ivory);
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .option:hover{ background: rgba(163,193,207,0.07); border-color: var(--line-strong); }
+  .option:focus-visible{ outline: 2px solid var(--denim-light); outline-offset:2px; }
+  .option .letter{ font-family:'Marcellus SC', serif; color: var(--denim-dim); min-width:14px; font-size:12.5px; }
+  .option.chosen{ border-color: var(--gold-light); background: rgba(195,160,107,0.10); }
+  .option.chosen .letter{ color: var(--gold-light); }
+  .option[disabled]:not(.chosen){ opacity:0.4; }
+  .option[disabled]{ cursor:default; }
+
+  .nod{
+    margin-top: 14px;
+    min-height: 18px;
+    text-align:center;
+    font-style: italic;
+    color: var(--gold-light);
+    font-size: 12.5px;
+    opacity:0;
+    transform: translateY(4px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .nod.show{ opacity:1; transform:translateY(0); }
+
+  .cont-row{
+    display:flex;
+    justify-content:flex-end;
+    align-items:center;
+    margin-top: 4px;
+    min-height: 42px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .cont-row.show{ opacity:1; pointer-events:auto; }
+
+  /* results */
+  .res-eyebrow{ font-size:9.5px; letter-spacing:0.28em; text-transform:uppercase; color: var(--denim-light); margin-bottom:6px; }
+  .res-name{ font-family:'Marcellus SC', serif; font-size: 19px; color: var(--gold-light); margin: 0 0 14px; }
+  .res-text{ font-size: 13.5px; line-height:1.65; color: var(--ivory-dim); margin-bottom: 14px; }
+  .res-second{
+    font-size: 12.5px; line-height:1.55; color: var(--ivory-dim);
+    border-left: 2px solid var(--denim);
+    padding-left: 12px; margin: 14px 0 20px;
+  }
+  .res-second b{ color: var(--denim-light); font-weight:600; }
+
+  .bars{ display:flex; flex-direction:column; gap:10px; margin-bottom: 6px; }
+  .bar-row{ display:flex; align-items:center; gap:10px; }
+  .bar-label{ width:100px; flex-shrink:0; font-family:'Marcellus SC', serif; font-size:11.5px; color: var(--ivory); display:flex; align-items:center; gap:5px; }
+  .bar-track{ flex:1; height: 8px; background: rgba(163,193,207,0.10); border-radius: 4px; overflow:hidden; }
+  .bar-fill{ height:100%; width:0%; background: linear-gradient(90deg, var(--denim-dim), var(--gold-light)); border-radius:4px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .bar-score{ width:18px; text-align:right; font-family:'Marcellus SC', serif; font-size:11.5px; color: var(--gold-light); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="panel" id="card"><!-- injected --></div>
+</div>
+
+<script>
+const philosophers = {
+  M: { name: "Marcus Aurelius", icon: "👑", short: "Marcus",
+       result: "Kamu cenderung berusaha tetap bijaksana di tengah kekacauan. Bagimu, kekuatan bukan hanya soal bertahan, tetapi juga soal memperlakukan orang lain dengan adil, bahkan ketika keadaan sedang tidak mudah.",
+       second: "Ini menunjukkan kamu juga punya sisi reflektif — selalu mencoba melihat situasi dari sudut pandang yang lebih luas dan lebih adil, sebelum bereaksi." },
+  E: { name: "Epictetus", icon: "🏛", short: "Epictetus",
+       result: "Kamu tahu betul batas antara apa yang bisa kamu kendalikan dan apa yang tidak. Kebebasanmu bukan berasal dari keadaan di luar dirimu, melainkan dari caramu memilih untuk bereaksi terhadapnya.",
+       second: "Ini menunjukkan kamu juga memiliki kecenderungan untuk fokus pada apa yang bisa kamu kendalikan, dan tidak terlalu larut dalam hal-hal di luar kuasamu." },
+  S: { name: "Seneca", icon: "💰", short: "Seneca",
+       result: "Kamu memahami bahwa kekayaan sejati bukan soal seberapa banyak yang kamu miliki, melainkan seberapa sedikit yang benar-benar kamu butuhkan. Bagimu, uang dan kenyamanan hanyalah alat, bukan tujuan hidup.",
+       second: "Ini menunjukkan kamu juga cukup pragmatis soal materi — mampu menikmati kelebihan tanpa membiarkan dirimu diperbudak olehnya." },
+  C: { name: "Cato the Younger", icon: "⚡", short: "Cato",
+       result: "Prinsip bagimu bukan sesuatu yang bisa ditawar, apalagi demi kekuasaan atau keuntungan sesaat. Kamu lebih memilih kehilangan segalanya daripada mengkhianati apa yang kamu yakini benar.",
+       second: "Ini menunjukkan ada sisi keras kepala dalam dirimu soal prinsip — kamu tidak mudah berkompromi hanya demi keadaan yang lebih mudah." }
+};
+
+const introCards = [
+  { icon:"👑", name:"Marcus Aurelius", inv:"Memerintah 161–180 M", desc:"Kaisar Romawi yang menulis Meditations di tengah perang." },
+  { icon:"🏛", name:"Epictetus", inv:"Sekitar 50–135 M", desc:"Seorang budak yang mengajarkan bahwa kebebasan sejati berasal dari pikiran." },
+  { icon:"💰", name:"Seneca", inv:"Sekitar 4 SM–65 M", desc:"Negarawan sekaligus salah satu orang terkaya di Romawi, yang percaya uang hanyalah alat." },
+  { icon:"⚡", name:"Cato the Younger", inv:"95–46 SM", desc:"Simbol keberanian dan integritas yang menolak mengorbankan prinsip demi kekuasaan." }
+];
+
+const order4 = ["M","E","S","C"];
+
+const nodLines = {
+  M: "👑 Marcus mengangguk pelan.",
+  E: "🏛 Epictetus mengangguk pelan.",
+  S: "💰 Seneca mengangguk pelan.",
+  C: "⚡ Cato mengangguk pelan."
+};
+
+const questions = [
+  { speaker:"Diogenes & Alexander Agung",
+    q: `Kamu sedang berjalan bersama Diogenes. Tiba-tiba Alexander Agung datang dan berkata, <span class="quote">"Mintalah apa saja kepadaku."</span> Diogenes menjawab, <span class="quote">"Minggir sedikit. Kau menghalangi sinar matahari."</span> Kalau kamu berada di sampingnya...`,
+    options:[
+      {t:`"Pak... mumpung lagi ditawarin."`, p:"S"},
+      {t:`Aku diam. Siapa tahu Diogenes memang punya alasan tertentu.`, p:"E"},
+      {t:`Aku malah penasaran kenapa Diogenes menjawab begitu.`, p:"M"},
+      {t:`"Berani juga ya orang ini..."`, p:"C"},
+    ]},
+  { speaker:"Diogenes",
+    q: `Diogenes menunjukkan gentong tempat ia tinggal, lalu berkata, <span class="quote">"Berapa banyak barang yang sebenarnya kamu butuhkan?"</span> Jawabanmu...`,
+    options:[
+      {t:`"Yang penting cukup untuk hidup nyaman."`, p:"S"},
+      {t:`"Lebih sedikit barang mungkin membuat hidup lebih ringan."`, p:"E"},
+      {t:`"Aku ingin belajar membedakan kebutuhan dan keinginan."`, p:"M"},
+      {t:`"Kalau aku yakin sesuatu memang perlu, aku akan tetap mempertahankannya."`, p:"C"},
+    ]},
+  { speaker:"Marcus Aurelius",
+    q: `Marcus Aurelius sedang menulis Meditations. Ia bertanya, <span class="quote">"Apa yang paling sering mengganggu pikiranmu?"</span>`,
+    options:[
+      {t:`Hal-hal yang belum terjadi.`, p:"M"},
+      {t:`Pendapat orang lain.`, p:"E"},
+      {t:`Masalah keuangan.`, p:"S"},
+      {t:`Saat melihat orang mengorbankan prinsip demi keuntungan.`, p:"C"},
+    ]},
+  { speaker:"Marcus Aurelius",
+    q: `Marcus bertanya, <span class="quote">"Apa arti kemenangan menurutmu?"</span>`,
+    options:[
+      {t:`Berhasil mencapai tujuan.`, p:"S"},
+      {t:`Menguasai diri sendiri.`, p:"E"},
+      {t:`Tetap menjadi orang baik.`, p:"M"},
+      {t:`Tidak menggadaikan prinsip demi menang.`, p:"C"},
+    ]},
+  { speaker:"Seneca",
+    q: `Seneca berkata, <span class="quote">"Orang miskin bukanlah orang yang memiliki sedikit, tetapi orang yang selalu merasa kurang."</span> Jawabanmu...`,
+    options:[
+      {t:`"Aku masih belajar merasa cukup."`, p:"S"},
+      {t:`"Berarti kekayaan dimulai dari cara berpikir."`, p:"M"},
+      {t:`"Keinginan memang sering lebih berat daripada kebutuhan."`, p:"E"},
+      {t:`"Orang tetap harus jujur meski sedang kekurangan."`, p:"C"},
+    ]},
+  { speaker:"Epictetus",
+    q: `Epictetus bertanya, <span class="quote">"Apa yang paling sulit kamu kendalikan?"</span>`,
+    options:[
+      {t:`Keinginanku.`, p:"S"},
+      {t:`Reaksiku sendiri.`, p:"E"},
+      {t:`Pikiranku saat cemas.`, p:"M"},
+      {t:`Keinginanku untuk diam saat melihat ketidakadilan.`, p:"C"},
+    ]},
+  { speaker:"Marcus Aurelius",
+    q: `Marcus berkata, <span class="quote">"Besok pagi kamu bangun, lalu semua orang mengkritikmu."</span> Apa pikiran pertamamu?`,
+    options:[
+      {t:`"Semoga kritiknya ada yang bisa kupelajari."`, p:"M"},
+      {t:`"Aku tidak bisa mengendalikan pendapat mereka."`, p:"E"},
+      {t:`"Semoga ini tidak merusak pekerjaanku."`, p:"S"},
+      {t:`"Kalau aku benar, aku akan tetap berdiri."`, p:"C"},
+    ]},
+  { speaker:"Situasi",
+    q: `Kamu menemukan dompet berisi uang. Apa yang pertama kali kamu lakukan?`,
+    options:[
+      {t:`Cari pemiliknya.`, p:"C"},
+      {t:`Berusaha tetap tenang dan tidak tergoda.`, p:"E"},
+      {t:`Kupikir, pemiliknya pasti sedang panik.`, p:"M"},
+      {t:`Kulihat dulu ada identitasnya atau tidak.`, p:"S"},
+    ]},
+  { speaker:"Kerajaan",
+    q: `Kerajaan menawarkan jabatan tinggi. Tetapi ada satu syarat: kamu harus sesekali menutup mata terhadap kebohongan. Pilihanmu?`,
+    options:[
+      {t:`Kutolak.`, p:"C"},
+      {t:`Kutimbang dulu manfaat dan risikonya.`, p:"S"},
+      {t:`Jabatan tidak sebanding dengan hati nurani.`, p:"M"},
+      {t:`Kalau harus mengorbankan kebebasan batin, bukan untukku.`, p:"E"},
+    ]},
+  { speaker:"Seneca",
+    q: `Seneca bertanya, <span class="quote">"Kalau besok kamu menjadi sangat kaya..."</span> Apa yang paling ingin kamu jaga?`,
+    options:[
+      {t:`Agar uang tetap menjadi alat.`, p:"S"},
+      {t:`Agar pikiranku tidak berubah.`, p:"E"},
+      {t:`Agar aku bisa membantu lebih banyak orang.`, p:"M"},
+      {t:`Agar aku tidak mengorbankan prinsip demi mempertahankannya.`, p:"C"},
+    ]},
+  { speaker:"Marcus Aurelius",
+    q: `Marcus bertanya, <span class="quote">"Menurutmu, seorang pemimpin yang baik adalah..."</span>`,
+    options:[
+      {t:`Yang membawa kemakmuran.`, p:"S"},
+      {t:`Yang mampu mengendalikan dirinya.`, p:"E"},
+      {t:`Yang adil bahkan kepada lawannya.`, p:"M"},
+      {t:`Yang berani membayar harga demi kebenaran.`, p:"C"},
+    ]},
+  { speaker:"Epictetus",
+    q: `Epictetus berkata, <span class="quote">"Hari ini semua rencanamu gagal."</span> Apa yang pertama kali kamu lakukan?`,
+    options:[
+      {t:`Menyusun rencana baru.`, p:"S"},
+      {t:`Mengingat bahwa aku hanya mengendalikan usahaku.`, p:"E"},
+      {t:`Mencari pelajaran dari kegagalan itu.`, p:"M"},
+      {t:`Tetap melakukan hal yang benar meski hasilnya buruk.`, p:"C"},
+    ]},
+  { speaker:"Cato the Younger",
+    q: `Cato bertanya, <span class="quote">"Kalau semua orang berbohong demi keuntungan..."</span>`,
+    options:[
+      {t:`Aku tetap berkata jujur.`, p:"C"},
+      {t:`Aku tidak bisa mengendalikan pilihan mereka.`, p:"E"},
+      {t:`Aku berharap mereka sadar sendiri.`, p:"M"},
+      {t:`Aku tetap mencari nafkah dengan cara yang benar.`, p:"S"},
+    ]},
+  { speaker:"Marcus Aurelius",
+    q: `Marcus bertanya, <span class="quote">"Apa ukuran hidup yang berhasil?"</span>`,
+    options:[
+      {t:`Punya cukup untuk hidup dengan tenang.`, p:"S"},
+      {t:`Tidak diperbudak oleh keadaan.`, p:"E"},
+      {t:`Menjadi pribadi yang lebih baik daripada kemarin.`, p:"M"},
+      {t:`Tetap memegang prinsip sampai akhir.`, p:"C"},
+    ]},
+  { speaker:"Keempat Filsuf",
+    q: `Sebelum berpisah, keempat filsuf memberimu satu nasihat. Mana yang paling ingin kamu pegang seumur hidup?`,
+    options:[
+      {t:`"Jangan biarkan uang memiliki dirimu."`, p:"S"},
+      {t:`"Fokuslah pada apa yang bisa kamu kendalikan."`, p:"E"},
+      {t:`"Berusahalah menjadi manusia yang lebih baik setiap hari."`, p:"M"},
+      {t:`"Lebih baik kehilangan segalanya daripada kehilangan integritas."`, p:"C"},
+    ]},
+];
+
+let current = 0;
+let scores = { M:0, E:0, S:0, C:0 };
+const total = questions.length;
+const letters = ["A","B","C","D"];
+const romanNumerals = ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"];
+const card = document.getElementById("card");
+
+function renderIntro(){
+  card.innerHTML = `
+    <div class="eyebrow">Exhibit IV · Kaum Stoik</div>
+    <h1>Jika Marcus Aurelius Menilaimu</h1>
+    <p class="sub">Akankah para filsuf menganggapmu cukup bijaksana?</p>
+    <p class="lead">Selama lebih dari dua ribu tahun, empat filsuf ini meninggalkan cara berpikir yang terus menginspirasi dunia. Mereka akan memberimu beberapa situasi.</p>
+    <div class="placards">
+      ${introCards.map(p => `
+        <div class="placard">
+          <div class="inv">${p.inv}</div>
+          <div class="pname">${p.icon} ${p.name}</div>
+          <div class="pdesc">${p.desc}</div>
+        </div>`).join("")}
+    </div>
+    <p class="note">Tidak ada jawaban benar atau salah. Pilih yang paling spontan — lalu lihat siapa yang paling sering mengangguk membaca jawabanmu.</p>
+    <button class="btn" id="startBtn">Mulai Perjalanan</button>
+  `;
+  document.getElementById("startBtn").addEventListener("click", () => {
+    current = 0;
+    scores = { M:0, E:0, S:0, C:0 };
+    renderQuestion();
+  });
+}
+
+function renderQuestion(){
+  const q = questions[current];
+  const pct = Math.round((current) / total * 100);
+  card.innerHTML = `
+    <div class="qbody">
+      <div class="qtop">
+        <div class="qnum">${romanNumerals[current]} <span>/ ${romanNumerals[total-1]}</span></div>
+        <div class="speaker">${q.speaker}</div>
+      </div>
+      <div class="track-mini"><i style="width:${pct}%"></i></div>
+      <p class="question">${q.q}</p>
+      <div class="options" id="optionsWrap">
+        ${q.options.map((o,i) => `
+          <button class="option" data-i="${i}">
+            <span class="letter">${letters[i]}</span>
+            <span>${o.t}</span>
+          </button>`).join("")}
+      </div>
+    </div>
+    <div class="qfoot">
+      <p class="nod" id="nod"></p>
+      <div class="cont-row" id="contRow">
+        <button class="btn right" id="nextBtn">${current === total-1 ? "Lihat Hasil" : "Lanjut"} &rarr;</button>
+      </div>
+    </div>
+  `;
+  document.getElementById("optionsWrap").querySelectorAll(".option").forEach(btn => {
+    btn.addEventListener("click", () => selectOption(btn, q));
+  });
+}
+
+function selectOption(btn, q){
+  const i = parseInt(btn.getAttribute("data-i"));
+  const chosen = q.options[i];
+  scores[chosen.p]++;
+
+  document.querySelectorAll("#optionsWrap .option").forEach(b => b.setAttribute("disabled","true"));
+  btn.classList.add("chosen");
+
+  const nod = document.getElementById("nod");
+  nod.textContent = nodLines[chosen.p];
+  setTimeout(() => nod.classList.add("show"), 120);
+
+  const contRow = document.getElementById("contRow");
+  contRow.classList.add("show");
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    current++;
+    if(current >= total){ renderResults(); } else { renderQuestion(); }
+  }, { once:true });
+}
+
+function renderResults(){
+  const ranked = [...order4].sort((a,b) => scores[b]-scores[a]);
+  const winner = philosophers[ranked[0]];
+  const second = philosophers[ranked[1]];
+
+  card.innerHTML = `
+    <div class="res-eyebrow">Di akhir perjalanan</div>
+    <div class="res-name">${winner.icon} ${winner.name} paling sering mengangguk</div>
+    <p class="res-text">${winner.result}</p>
+    <p class="res-second">${second.icon} <b>${second.name}</b> berada di posisi kedua. ${second.second}</p>
+    <div class="bars" id="bars">
+      ${ranked.map(k => `
+        <div class="bar-row">
+          <div class="bar-label">${philosophers[k].icon} ${philosophers[k].short}</div>
+          <div class="bar-track"><div class="bar-fill" data-score="${scores[k]}" style="width:0%"></div></div>
+          <div class="bar-score">${scores[k]}</div>
+        </div>`).join("")}
+    </div>
+    <button class="btn ghost" id="restartBtn">Ulangi Perjalanan</button>
+  `;
+  requestAnimationFrame(() => {
+    document.querySelectorAll("#bars .bar-fill").forEach(el => {
+      const s = parseInt(el.getAttribute("data-score"));
+      el.style.width = Math.round((s / total) * 100) + "%";
+    });
+  });
+  document.getElementById("restartBtn").addEventListener("click", renderIntro);
+}
+
+renderIntro();
+</script>
+</body>
+</html>
